@@ -1,0 +1,42 @@
+TORCH PRO – RELEASE KEYSTORE & SIGNING INSTRUCTIONS
+
+STATUS IN WEB SANDBOX:
+A binary .jks keystore file cannot be generated inside a web-only build container because JDK (keytool) is not installed here. Run the commands below locally on your computer with JDK 17 installed.
+
+1. GENERATE PROJECT-SPECIFIC RELEASE KEYSTORE
+mkdir -p Torch_Pro_Project/04_JKS_Keystore
+keytool -genkeypair -v \
+  -keystore Torch_Pro_Project/04_JKS_Keystore/torch-pro-release.jks \
+  -alias torchpro \
+  -keyalg RSA \
+  -keysize 4096 \
+  -validity 10000
+
+Enter a strong, unique store password and key password when prompted.
+NEVER commit torch-pro-release.jks or signing.properties to Git or public storage.
+Store an encrypted backup in two separate offline locations.
+
+2. CONFIGURE GRADLE SIGNING (NO HARDCODED PASSWORDS)
+Copy Torch_Pro_Project/01_Android_Source_Code/signing.properties.example
+to   Torch_Pro_Project/01_Android_Source_Code/signing.properties
+and fill in:
+  storeFile=../04_JKS_Keystore/torch-pro-release.jks
+  storePassword=<YOUR_STORE_PASSWORD>
+  keyAlias=torchpro
+  keyPassword=<YOUR_KEY_PASSWORD>
+
+Alternatively, set environment variables in your shell / CI secrets:
+  export TORCH_PRO_STORE_FILE="../04_JKS_Keystore/torch-pro-release.jks"
+  export TORCH_PRO_STORE_PASSWORD="<YOUR_STORE_PASSWORD>"
+  export TORCH_PRO_KEY_ALIAS="torchpro"
+  export TORCH_PRO_KEY_PASSWORD="<YOUR_KEY_PASSWORD>"
+
+3. VERIFY RELEASE APK SIGNATURE
+apksigner verify --verbose --print-certs Torch_Pro_Project/02_Release_APK/Torch_Pro_Release.apk
+
+4. VERIFY RELEASE AAB SIGNATURE
+jarsigner -verify -verbose -certs Torch_Pro_Project/03_Release_AAB/Torch_Pro_Release.aab
+
+5. FUTURE APP UPDATES
+Keep the exact same torch-pro-release.jks (or Google Play App Signing upload key).
+Increment versionCode (1 -> 2) and versionName ("1.0.0" -> "1.0.1") in app/build.gradle.kts.

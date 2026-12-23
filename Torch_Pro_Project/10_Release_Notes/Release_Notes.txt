@@ -1,0 +1,11 @@
+Torch Pro – Flashlight v1.0.0 (Build 1)
+Initial Google Play Console Release Notes
+
+• Launched full-screen Screen Torch with instant ON/OFF power control and window brightness restoration.
+• Added smooth brightness slider with 10%, 25%, 50%, 75%, and 100% quick presets plus Max shortcut.
+• Included 7 screen-light colors: Pure White, Warm White, Soft Yellow, Red, Blue, Green, and Purple.
+• Added Morse SOS visual signaling mode (Slow, Standard, Fast) with automatic lifecycle stop.
+• Added Strobe mode (Slow, Medium, Fast + 1–15 Hz slider) with photosensitivity warning and automatic stop.
+• Implemented Dark Premium and AMOLED Black themes with private local preference storage.
+• Verified strict zero-permission manifest (no CAMERA, INTERNET, or WRITE_SETTINGS).
+• Runs 100% offline with zero ads, zero analytics, and zero data collection.

@@ -1,0 +1,38 @@
+TORCH PRO – BUILD & GOOGLE PLAY SUBMISSION INSTRUCTIONS
+
+PREREQUISITES (Local Machine)
+• Android Studio Ladybug (2024.2+) or newer
+• JDK 17
+• Android SDK Platform 35 (compileSdk/targetSdk 35) and Build-Tools 35.0.0
+
+STEP 1: Open Source Project
+Extract Torch_Pro_Project/ and open 01_Android_Source_Code/ in Android Studio.
+Allow Gradle sync to download AndroidX & Compose dependencies.
+
+STEP 2: Run Automated Tests Locally
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest   # requires connected Android device/emulator (API 26+)
+
+STEP 3: Verify Final Merged Manifest Has Zero Permissions
+./gradlew processReleaseMainManifest
+Inspect app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
+Confirm there are zero <uses-permission> elements for CAMERA, INTERNET, WRITE_SETTINGS, or any dangerous permission.
+
+STEP 4: Generate Signed Release APK & AAB
+(After creating torch-pro-release.jks and signing.properties)
+./gradlew clean assembleRelease bundleRelease
+
+Copy outputs:
+  cp app/build/outputs/apk/release/app-release.apk ../02_Release_APK/Torch_Pro_Release.apk
+  cp app/build/outputs/bundle/release/app-release.aab ../03_Release_AAB/Torch_Pro_Release.aab
+
+STEP 5: Google Play Console Upload
+1. Create app "Torch Pro – Flashlight" (Tools / Free / No Ads).
+2. Upload 03_Release_AAB/Torch_Pro_Release.aab to Internal Testing first.
+3. Upload 05_App_Icon/app_icon_512.png and 06_Feature_Graphic/feature_graphic_1024x500.png.
+4. Capture and verify device screenshots on a real Android phone or emulator before production rollout.
+5. Paste Short_Description.txt and Full_Description.txt.
+6. Host Privacy_Policy.txt at a public HTTPS URL and enter that URL in App Content → Privacy Policy.
+7. Complete Data Safety (No data collected / No data shared) and Content Rating (Everyone).
+8. Provide Reviewer Testing Instructions:
+   "Enable Airplane Mode. Launch app. Tap Power to open full-screen Screen Torch. Test Brightness slider (10–100%), all 7 color modes, SOS Signal Start/Stop, Strobe Start/Stop, and Settings persistence. No login or permissions required."

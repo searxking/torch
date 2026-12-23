@@ -1,0 +1,1 @@
+Offline, zero-permission Screen Torch with colors, brightness, SOS & strobe.

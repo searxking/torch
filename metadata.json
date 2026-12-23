@@ -1,0 +1,6 @@
+{
+  "name": "Torch Pro – Flashlight",
+  "description": "Zero-permission offline Screen Torch Android project package, Play Store release kit, and interactive Jetpack Compose UI preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

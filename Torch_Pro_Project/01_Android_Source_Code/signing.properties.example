@@ -1,0 +1,6 @@
+# Copy this file to signing.properties (never commit signing.properties to git).
+# Alternatively, export TORCH_PRO_* environment variables in your shell or CI secret store.
+storeFile=../04_JKS_Keystore/torch-pro-release.jks
+storePassword=REPLACE_WITH_STRONG_STORE_PASSWORD
+keyAlias=torchpro
+keyPassword=REPLACE_WITH_STRONG_KEY_PASSWORD

@@ -1,0 +1,27 @@
+PRIVACY POLICY
+Torch Pro – Flashlight (com.torchpro.flashlight)
+Effective Date: December 23, 2026
+
+1. Overview
+Torch Pro – Flashlight ("the App") is a 100% offline Android utility application designed with strict zero-permission privacy. This policy explains accurately how the App handles information.
+
+2. Information We Collect
+We collect NO personal information, NO device identifiers, NO location data, NO diagnostics, NO usage analytics, and NO crash telemetry. The App has no login, account registration, or remote server.
+
+3. Android Permissions
+The App requests ZERO Android permissions in its final manifest. It does NOT request CAMERA, INTERNET, LOCATION, MICROPHONE, CONTACTS, SMS, STORAGE, PHONE, NOTIFICATIONS, or WRITE_SETTINGS. Screen illumination and brightness adjustment operate strictly inside the active application window.
+
+4. Local Preferences Storage
+The App stores only non-personal interface preferences (selected theme mode, default light color, default brightness level, animation preference, and full-screen power launch preference) inside Android app-private SharedPreferences. Cloud backup is disabled via android:allowBackup="false". You can clear all stored preferences anytime from Settings → Reset Preferences or by clearing app storage in Android Settings.
+
+5. Third-Party Services & Advertisements
+The App contains zero advertisements, zero analytics SDKs, zero tracking pixels, and zero third-party network libraries.
+
+6. Children's Privacy
+Because the App collects zero data from any user, it does not knowingly collect personal information from children or anyone else.
+
+7. Changes to This Policy
+If a future release changes how the App operates (for example, an optional separate permission-enabled edition for rear camera LED control), this Privacy Policy will be updated before publication.
+
+8. Contact
+For privacy questions regarding Torch Pro – Flashlight, publish a dedicated developer support email address in the Google Play Console listing before submitting.

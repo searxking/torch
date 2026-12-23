@@ -1,0 +1,24 @@
+TORCH PRO – QA & TESTING REPORT
+Generated: December 23, 2026
+Environment: Web Build Sandbox (No JDK / Android SDK / Emulator installed)
+
+EXECUTED & VERIFIED IN THIS ENVIRONMENT:
+[PASS] Zero-Permission Source Manifest Check — app/src/main/AndroidManifest.xml declares 0 <uses-permission> entries.
+[PASS] Forbidden Permissions Check — No references to CAMERA, INTERNET, LOCATION, MICROPHONE, CONTACTS, SMS, STORAGE, PHONE, NOTIFICATIONS, or WRITE_SETTINGS in manifest.
+[PASS] Privacy Backup Hardening — android:allowBackup="false" and empty cloud-backup exclusions configured.
+[PASS] No Hardcoded Signing Credentials — app/build.gradle.kts reads signing values only from untracked signing.properties or TORCH_PRO_* environment variables.
+[PASS] Interactive Web Preview Verification — Screen Torch ON/OFF, Full-Screen illumination, Brightness slider (10–100%), all 7 colors, SOS Morse sequence (··· --- ···), Strobe (1–15 Hz + safety warning), Settings persistence, and lifecycle visibility stop all implemented and interactive.
+[PASS] Brand Asset Generation — 512×512 app icon and 1024×500 feature graphic generated with matching Torch Pro palette (#080B12, #DFFF00, #00BFFF).
+[PASS] TypeScript & Vite Production Build — Verified via lint and production bundle build.
+
+NOT EXECUTED (REQUIRES LOCAL ANDROID SDK / DEVICE):
+[NOT RUN] Gradle compilation (./gradlew assembleRelease / bundleRelease)
+[NOT RUN] JUnit & Compose instrumentation tests on Android API 26–35
+[NOT RUN] Final merged release manifest check (after R8/library merge)
+[NOT RUN] Physical device Screen Torch brightness restoration check
+[NOT RUN] Offline Airplane Mode test on physical Android hardware
+[NOT RUN] Keystore generation (torch-pro-release.jks) and apksigner/jarsigner verification
+[NOT RUN] Installation test of Torch_Pro_Release.apk on device
+
+REQUIRED BEFORE GOOGLE PLAY SUBMISSION:
+Run all [NOT RUN] checks locally using Build_Instructions.txt, replace preview screenshots with genuine device screenshots if required for your release checklist, and verify the signed AAB in Play Console Internal Testing.

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Torch Pro – Flashlight</string>
+    <string name="app_brand">Torch Pro</string>
+    <string name="app_subtitle">Professional Flashlight</string>
+    <string name="cd_power_button">Toggle Screen Torch</string>
+    <string name="cd_settings">Open Settings</string>
+    <string name="cd_back">Navigate Back</string>
+    <string name="cd_turn_off">Turn Off Screen Light</string>
+    <string name="screen_torch_disclosure">Uses your device screen as the light source. Zero permissions requested. Does not control the rear camera LED.</string>
+</resources>

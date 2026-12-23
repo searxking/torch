@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle electric blue beam outline -->
+    <path
+        android:strokeColor="#00BFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M62,38 L70,28 M68,45 L79,40 M66,53 L78,54 M54,34 L55,22" />
+    <!-- Flashlight body in neon yellow -->
+    <path
+        android:strokeColor="#DFFF00"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:fillColor="#080B12"
+        android:pathData="M31,69 L48,52 L50,43 L56,37 L69,50 L63,56 L54,58 L37,75 Z" />
+    <!-- Switch indicator -->
+    <path
+        android:strokeColor="#DFFF00"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M42,64 L46,60" />
+    <!-- Lens bar -->
+    <path
+        android:strokeColor="#00BFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M53,40 L66,53" />
+</vector>
